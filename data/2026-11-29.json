@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T05:50+09:00",
+  "trend": "週末で発表は少なめでしたが、公式配布サイト経由の改ざんやパスワード管理サービスへの攻撃など、信頼していた入手経路そのものが狙われる事件が続いています。AI需要が光通信機器やメモリを奪い合い、スマホなど周辺市場まで値上がりと品薄が広がっている点も目立ちます。",
+  "items": [
+    {
+      "rank": 1,
+      "category": "セキュリティ",
+      "title": "Windows用ツールQ-DirとDesktopOKの公式配布物が改ざん、Python製RATを混入",
+      "summary": "SoftwareOKの公式サイトで配布されていたQ-DirとDesktopOKのインストーラーが改ざんされ、Python製の遠隔操作マルウェアが仕込まれていたとAhnLabのASECが報告しました。正規開発者の証明書で署名されており、新規ダウンロードだけでなく既存環境のアップデートでも感染しました。影響はQ-Dir 12.83〜12.85、DesktopOK 12.82と12.85の一部で、ASECが判別用のSHA-256ハッシュを公開しています。",
+      "why": "管理者や開発者が使う定番ユーティリティで署名も正規のため、手元のPCに該当バージョンがないかハッシュで確認する必要があります。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+      "published": "2026-11-28"
+    },
+    {
+      "rank": 2,
+      "category": "セキュリティ",
+      "title": "Drupalに2件目の乗っ取り脆弱性、すでに攻撃で悪用",
+      "summary": "Drupalは、先週修正したインストーラー経由のRCE（CVE-2026-132165）で塞ぎきれなかった攻撃経路を、新たにCVE-2026-136716として修正しました。インストールが未完了などの状態のサイトは本番環境でも乗っ取られる恐れがあり、すでに悪用が確認されています。Drupal 10.6.23、11.3.23、11.4.14への更新か、インストーラーへのアクセス遮断が求められています。",
+      "why": "画面上では脆弱な状態か判別できないため、Drupalを運用しているなら更新に加えてuser 1のメールアドレスとログの確認が必要です。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
+      "published": "2026-11-27"
+    },
+    {
+      "rank": 3,
+      "category": "その他",
+      "title": "Windows Server 2025のhotpatch後に0x139で停止、Microsoftが定例外の修正を配信",
+      "summary": "11月のセキュリティhotpatch（KB5131077）を入れたWindows Server 2025の一部で、IPv6のRouter Advertisementを有効にしている環境で経路の期限切れ時にKERNEL_SECURITY_CHECK_FAILURE（0x139）で停止する不具合が出ました。Microsoftは定例外更新KB5138318を配信し、再起動なしで適用されます。Windows 11側でも11月のhotpatch後にOfficeなどの起動や印刷の問題が報告されています。",
+      "why": "hotpatchの既定有効化が進む中、サーバーやビルド環境で再起動不要の更新でも障害が起きうる点を運用に織り込む必要があります。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/",
+      "published": "2026-11-27"
+    },
+    {
+      "rank": 4,
+      "category": "ビジネス",
+      "title": "OpenAIがAppleを反訴、取引先への圧力と人材囲い込みを主張",
+      "summary": "今夏Appleから営業秘密の窃取で訴えられたOpenAIが反訴しました。Bloombergによると、OpenAIのハードウェア参入に対しAppleが部品メーカーなどに協力しないよう不当に圧力をかけ、広範な雇用制限で技術者の移籍を妨げたと主張しています。AppleはFTに対し、本訴から目をそらすための試みだと反論しています。",
+      "why": "かつてSiriにChatGPTを統合した両社の関係悪化は、AIデバイスのサプライチェーンや提携の行方に影響します。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+      "published": "2026-11-28"
+    },
+    {
+      "rank": 5,
+      "category": "セキュリティ",
+      "title": "パスワード管理のpCloud Passが攻撃を受けたと認める",
+      "summary": "pCloud Passの利用者に、2要素認証を設定していても見知らぬ端末が接続したという通知が相次ぎ、pCloudはサイバー攻撃があったと認めました。同社は攻撃はすぐに封じ込め、一部利用者のメールアドレスが流出してログインが試みられたと説明し、クラウドストレージには影響がないとしています。退会済みのアドレスにも通知が届いたという報告があります。",
+      "why": "1Passwordに続くパスワード管理サービスの事件で、チームで使う資格情報の保管先と2要素認証の運用を見直すきっかけになります。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+      "published": "2026-11-27"
+    },
+    {
+      "rank": 6,
+      "category": "AI",
+      "title": "Hugging Face、1,000体のAIエージェントでチャットボットを共同開発した実験を公開",
+      "summary": "Hugging Faceの研究チームは、DeepSeek-V4.1-Flashを使うエージェントを段階的に1,000体まで増やし、9日間かけてPython製のルールベースチャットボット「PyBot」を作らせた実験結果を公表しました。エージェントの起動・管理ツール「Legion」と、人とエージェントが進捗を共有する掲示板「Msgboard」もGitHubで公開しています。",
+      "why": "多数のエージェントを並行で動かす際の監視や協調の実務的な課題がまとまっており、社内で開発エージェントを使う際の参考になります。",
+      "source": "gihyo.jp",
+      "url": "https://gihyo.jp/article/2026/11/pybot",
+      "published": "2026-11-28"
+    },
+    {
+      "rank": 7,
+      "category": "セキュリティ",
+      "title": "米空軍のクラウド基盤Cloud Oneに不正侵入と報道",
+      "summary": "Reutersによると、国防総省の各機関がアプリを載せる米空軍のクラウド基盤「Cloud One」に攻撃者が侵入していたことが、基盤のアップグレード中に判明しました。未特定のソフトウェア脆弱性が悪用されたとみられ、アプリ移行や更新作業に支障が出ています。FBIやCIA、財務省など米政府機関を狙った攻撃が相次いでいます。",
+      "why": "大規模な政府クラウドでも更新作業中に侵入が見つかるなど、共通基盤の脆弱性管理の重要さを示しています。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
+      "published": "2026-11-27"
+    },
+    {
+      "rank": 8,
+      "category": "AI",
+      "title": "Sakana AI、国産基盤モデル「Sawara」の開発に着手",
+      "summary": "Sakana AIのDavid Ha CEOはTechCrunchに対し、自社の基盤モデル「Sawara」は防衛だけでなく、製造業などの産業競争力を高めることが目的だと語りました。11月から開発を始め、2027年初めに小規模版、その後に大規模版を公開する予定です。海外モデルが使えなくなる事態に備えた国内の選択肢としても位置づけています。",
+      "why": "機密性の高い業務で国産モデルを選べるようになれば、国内企業のAI導入の要件や調達先の選び方が変わります。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+      "published": "2026-11-28"
+    },
+    {
+      "rank": 9,
+      "category": "ハード",
+      "title": "AI需要で光通信機器が品薄、納期は最長18か月に",
+      "summary": "ネットワーク事業者のRETNによると、AIデータセンターと部品を奪い合う形で、光通信機器の価格は2026年初めから約50%上がりました。以前は3か月で届いた機器が12〜15か月、長いものでは18か月かかっており、コロナ禍の半導体不足と同等以上の状況だとしています。",
+      "why": "メモリ高騰に続きネットワーク機器も逼迫しており、拠点やデータセンターの増設計画は納期を前提に早めに動く必要があります。",
+      "source": "The Register",
+      "url": "https://www.theregister.com/networks/2026/11/27/ai-boom-leaves-network-operators-waiting-up-to-18-months-for-kit/5312366",
+      "published": "2026-11-27"
+    },
+    {
+      "rank": 10,
+      "category": "ハード",
+      "title": "スマホ出荷は2026年14%減、2027年も6%減の予測",
+      "summary": "Counterpoint Researchは、メモリ価格の上昇と供給不足により、世界のスマートフォン出荷台数が2026年に14%、2027年にさらに6%減ると予測しました。第3四半期はIDCが前年比22%減、Omdiaが20%減と推計しています。回復は2028年の6%増を見込みますが、2030年時点でも2025年の水準を下回るとしています。",
+      "why": "AI向けにメモリが回される影響が端末価格まで及んでおり、組み込みや端末向け製品の部品調達とコストにも響きます。",
+      "source": "The Register",
+      "url": "https://www.theregister.com/personal-tech/2026/11/27/smartphone-shipments-face-another-bleak-year-before-modest-2028-comeback/5312580",
+      "published": "2026-11-27"
+    }
+  ]
+}
