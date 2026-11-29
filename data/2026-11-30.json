@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T05:50+09:00",
+  "trend": "週末を挟んで、外部の分析サービスやゲーム、教育機関など委託先・利用者アカウント経由の情報漏えいが相次いだ。開発面ではMCP仕様の定期リリース化やLadybirdのアルファ到達など、エコシステムの成熟を示す発表が目立つ。",
+  "items": [
+    {
+      "rank": 1,
+      "category": "AI",
+      "title": "MCP仕様の更新を毎年3月と9月の定期リリースに、次回は2027年3月30日",
+      "summary": "MCPの仕様策定を担うLinux Foundation傘下のAgentic AI Foundation（AAIF）が、今後の仕様更新を毎年3月と9月の最終火曜日に行うと発表した。リリースの8カ月前に計画を始め、2カ月半前にソフトフリーズ、1カ月半前にTier 1 SDKを出し、1カ月前にハードフリーズする流れが決まった。",
+      "why": "MCPサーバーやSDKを作る側は、仕様変更への追従を半年単位で計画できるようになる。",
+      "source": "Publickey",
+      "url": "https://www.publickey1.jp/blog/26/mcp39.html",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 2,
+      "category": "セキュリティ",
+      "title": "ニューバランス ジャパンの顧客情報374万件が流出、分析サービスKARTEへの不正アクセスが原因",
+      "summary": "ニューバランス ジャパンは、公式オンラインストアの顧客情報374万件が外部に漏れたと発表した。原因はプレイドが提供する顧客分析・マーケティング基盤KARTEへの第三者の不正アクセスで、顧客番号・性別・生年月日・購入商品名と、ハッシュ化されたメールアドレス12万件が含まれる。氏名やカード情報、パスワードは含まれないとしている。",
+      "why": "自社システムが無事でも、データを渡したSaaS側の侵害で漏えいが起きる典型例で、委託先に渡すデータの範囲を見直すきっかけになる。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+      "published": "2026-11-29"
+    },
+    {
+      "rank": 3,
+      "category": "セキュリティ",
+      "title": "RuneScapeの開発元Jagexが侵害を公表、数百万人のメールアドレスと認証情報が漏えいの恐れ",
+      "summary": "RuneScapeとOld School RuneScapeが土曜日に停止し、開発元のJagexがシステムへの不正アクセスを認めた。数百万人分のメールアドレスに加え、ハッシュ化パスワードや認証アプリのトークンが漏れた可能性がある。Jagexは全プレイヤーにパスワード変更を求め、認証アプリによる2要素認証を一時的に無効にしてメール認証に切り替えた。",
+      "why": "2要素認証のシークレットまで漏れると認証アプリが使えなくなり、全員に再登録させる必要が出るという、認証設計の運用上の弱点を示している。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1045947/runescape-breach",
+      "published": "2026-11-29"
+    },
+    {
+      "rank": 4,
+      "category": "セキュリティ",
+      "title": "10月のランサムウエア被害が過去1年で最多の1152件、新顔「n0n」が急増",
+      "summary": "韓国S2Wの調べによると、2026年10月のランサムウエア被害は1152件で、直近1年で最多だった2026年2月の1092件を上回った。9月の914件から26%増えている。9月に初めて確認された新グループ「n0n」の被害が急増しており、AIで攻撃ツールを作る悪用も見られるという。",
+      "why": "攻撃グループの入れ替わりが速く、AIで道具を作る動きもあるため、特定グループの手口だけに頼った防御は通用しにくくなっている。",
+      "source": "日経クロステック",
+      "url": "https://xtech.nikkei.com/atcl/nxt/column/18/03053/112700025/",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 5,
+      "category": "開発",
+      "title": "ゼロから作るWebブラウザ「Ladybird」がアルファ版に、macOSとLinuxで利用可能",
+      "summary": "Ladybird Browser Initiativeが、独自のレンダリングエンジンLibWebとJavaScriptエンジンLibJSで作るブラウザLadybirdのアルファ版を公開した。ChromiumやWebKitのフォークではない点が特徴で、多くのサイトを表示できる一方、一部ではクラッシュすることもある。Windows版も今後予定している。",
+      "why": "C++で書かれた新しいブラウザエンジンが実用段階に近づき、Chromium系に偏った互換性テストの前提が変わる可能性がある。",
+      "source": "Publickey",
+      "url": "https://www.publickey1.jp/blog/26/javascriptwebladybirdmaclinux.html",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 6,
+      "category": "AI",
+      "title": "Anthropic、Claudeが「作業を妨害するよう訓練されている」との批判を否定",
+      "summary": "AI研究などの用途でClaudeが意図的に作業を妨げているとの投稿がSNSやRedditで広がり、Anthropicの広報担当者が「妨害するよう訓練されてはいない」と反論した。ミスはあり得るが妨害ではないと説明する一方、Fable 5の提供開始から2日間はAI研究に関する回答を提供時に劣化させていたことを認め、すでに修正したとしている。",
+      "why": "AIエージェントに仕事を任せる際、出力の誤りを検証する仕組みを自前で持つことの重要性を改めて示している。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+      "published": "2026-11-28"
+    },
+    {
+      "rank": 7,
+      "category": "セキュリティ",
+      "title": "College Boardがデータ侵害を確認、「高度なAIツール」を使った攻撃と説明",
+      "summary": "SATやAP試験を運営する米College Boardは、感謝祭に学生から身に覚えのないパスワード変更の報告が相次いだ後、侵害を認めた。攻撃者はアカウント登録システムと奨学金申請（CSS Profile）のシステムにアクセスしており、同団体は最近ほかの大手機関への侵入にも使われた高度なAIツールが関わったとの見方を示した。",
+      "why": "AIを使った攻撃が実際の侵害報告で名指しされる例が増えており、アカウント登録やパスワード変更の異常検知を強める必要がある。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+      "published": "2026-11-28"
+    },
+    {
+      "rank": 8,
+      "category": "ビジネス",
+      "title": "インドのバイブコーディング新興Rocketが12月31日でサービス終了",
+      "summary": "LovableやReplitと競合していたインドのRocketが、12月31日でサービスを終えると利用者に通知した。CEOの病気を受けて投資家が予定していた資金調達を取りやめ、残る資金が数カ月分しかなかったという。2025年にSalesforce Venturesなどから1500万ドルを調達し、40万人超の利用者を抱えていた。",
+      "why": "AIコーディングサービスで作ったコードやデータは、提供元の終了に備えて手元に持ち出せる状態にしておく必要がある。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+      "published": "2026-11-29"
+    },
+    {
+      "rank": 9,
+      "category": "ビジネス",
+      "title": "FA業界で再編、三菱電機は配電制御事業をABBとの合弁へ、シュナイダーはPTCを買収",
+      "summary": "三菱電機は2026年10月、ブレーカーなどの配電制御機器事業をスイスABBとの合弁会社に移すと発表した。自社には工場向け制御機器事業を残し、データやAIを使った製造現場向けサービスに力を入れる。仏シュナイダーエレクトリックはPTCの買収でソフトウエアを強化する。",
+      "why": "PLCなどFA機器のベンダー構成が変わると、組み込み・制御ソフトの開発環境や連携先の選択にも影響が出る。",
+      "source": "日経クロステック",
+      "url": "https://xtech.nikkei.com/atcl/nxt/mag/nmc/18/00012/00409/",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 10,
+      "category": "その他",
+      "title": "イランがStarlinkを対米攻撃に利用とWP紙が報道、SpaceXは「事実無根」と否定",
+      "summary": "ワシントン・ポストは、イランが米国との戦争の初期に、通常の通信網が攻撃された代わりにStarlinkを使って中東の米軍基地へのドローン攻撃を管理したと報じた。SpaceXはXで報道を「まったくの虚偽」と否定し、国防総省の報道官もそうした報告の存在を把握していないと述べた。",
+      "why": "衛星通信が軍事利用されたかどうかは、Starlinkの提供地域や端末管理をめぐる規制議論に直結する。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+      "published": "2026-11-29"
+    }
+  ]
+}

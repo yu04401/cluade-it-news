@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ITニュース朝刊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* 1カラムの読み物。左に順位、右に本文。上部にカテゴリ絞り込み */
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --ink: #16202a;
+  --muted: #5a6572;
+  --line: #dce1e8;
+  --accent: #1f5fbf;
+  --accent-soft: #e4ecf8;
+  --c-ai: #7445d1;
+  --c-sec: #c2402b;
+  --c-cloud: #17807f;
+  --c-hw: #9a6510;
+  --c-biz: #3b6d2d;
+  --c-dev: #1f5fbf;
+  --c-other: #6b7480;
+  --f-display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1318; --surface: #151c23; --ink: #e4e9ef; --muted: #96a2ae; --line: #252f39;
+    --accent: #72a6f3; --accent-soft: #1b2a3f;
+    --c-ai: #a98cf2; --c-sec: #f08672; --c-cloud: #5cc6c4; --c-hw: #e2ab4f; --c-biz: #8cc475; --c-dev: #72a6f3; --c-other: #9aa4ae;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1318; --surface: #151c23; --ink: #e4e9ef; --muted: #96a2ae; --line: #252f39;
+  --accent: #72a6f3; --accent-soft: #1b2a3f;
+  --c-ai: #a98cf2; --c-sec: #f08672; --c-cloud: #5cc6c4; --c-hw: #e2ab4f; --c-biz: #8cc475; --c-dev: #72a6f3; --c-other: #9aa4ae;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+
+header { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow {
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em;
+  color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px;
+}
+.eyebrow b { color: var(--accent); font-weight: 700; }
+h1 {
+  font-family: var(--f-display); font-weight: 900; font-size: clamp(30px, 7vw, 44px);
+  line-height: 1.15; margin: 0; letter-spacing: .01em; text-wrap: balance;
+}
+.trend {
+  margin: 4px 0 0; padding: 12px 14px; background: var(--accent-soft);
+  border-radius: 8px; font-size: 15px; line-height: 1.7;
+}
+.trend span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--accent); display: block; margin-bottom: 2px; }
+
+.filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; font: 700 13px/1 var(--f-body); color: var(--muted);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+}
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--muted)); }
+.chip .n { font-family: var(--f-mono); font-size: 11px; font-weight: 500; }
+.chip[aria-pressed="true"] { color: var(--surface); background: var(--ink); border-color: var(--ink); }
+.chip[aria-pressed="true"] i { background: var(--surface); }
+.chip:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+ol.news { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 20px 18px; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; }
+.rank { font-family: var(--f-mono); font-weight: 700; font-size: 22px; line-height: 1.2; color: var(--muted); font-variant-numeric: tabular-nums; }
+.item:nth-child(-n+3) .rank { color: var(--accent); }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+.cat { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--dot); }
+.cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.date { font-family: var(--f-mono); font-size: 11.5px; }
+h2 { font-family: var(--f-display); font-weight: 700; font-size: 18px; line-height: 1.45; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h2 a { color: inherit; text-decoration: none; }
+h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.sum { margin: 0; overflow-wrap: anywhere; }
+.why { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); padding-left: 10px; border-left: 2px solid var(--line); }
+.why b { color: var(--ink); font-weight: 700; }
+.src { font-size: 12.5px; }
+.src a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+.src a:hover { text-decoration: underline; }
+
+.empty { padding: 40px 22px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.empty strong { font-family: var(--f-display); font-size: 18px; }
+.empty p { margin: 0; color: var(--muted); }
+
+footer { font-size: 12px; color: var(--muted); line-height: 1.7; }
+@media (max-width: 480px) {
+  .item { grid-template-columns: 30px 1fr; gap: 10px; padding: 18px 14px; }
+  .rank { font-size: 18px; }
+  h2 { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<script type="application/json" id="news-data">{"date": "2026-11-30", "generated_at": "2026-11-30T05:50+09:00", "trend": "週末を挟んで、外部の分析サービスやゲーム、教育機関など委託先・利用者アカウント経由の情報漏えいが相次いだ。開発面ではMCP仕様の定期リリース化やLadybirdのアルファ到達など、エコシステムの成熟を示す発表が目立つ。", "items": [{"rank": 1, "category": "AI", "title": "MCP仕様の更新を毎年3月と9月の定期リリースに、次回は2027年3月30日", "summary": "MCPの仕様策定を担うLinux Foundation傘下のAgentic AI Foundation（AAIF）が、今後の仕様更新を毎年3月と9月の最終火曜日に行うと発表した。リリースの8カ月前に計画を始め、2カ月半前にソフトフリーズ、1カ月半前にTier 1 SDKを出し、1カ月前にハードフリーズする流れが決まった。", "why": "MCPサーバーやSDKを作る側は、仕様変更への追従を半年単位で計画できるようになる。", "source": "Publickey", "url": "https://www.publickey1.jp/blog/26/mcp39.html", "published": "2026-11-30"}, {"rank": 2, "category": "セキュリティ", "title": "ニューバランス ジャパンの顧客情報374万件が流出、分析サービスKARTEへの不正アクセスが原因", "summary": "ニューバランス ジャパンは、公式オンラインストアの顧客情報374万件が外部に漏れたと発表した。原因はプレイドが提供する顧客分析・マーケティング基盤KARTEへの第三者の不正アクセスで、顧客番号・性別・生年月日・購入商品名と、ハッシュ化されたメールアドレス12万件が含まれる。氏名やカード情報、パスワードは含まれないとしている。", "why": "自社システムが無事でも、データを渡したSaaS側の侵害で漏えいが起きる典型例で、委託先に渡すデータの範囲を見直すきっかけになる。", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/", "published": "2026-11-29"}, {"rank": 3, "category": "セキュリティ", "title": "RuneScapeの開発元Jagexが侵害を公表、数百万人のメールアドレスと認証情報が漏えいの恐れ", "summary": "RuneScapeとOld School RuneScapeが土曜日に停止し、開発元のJagexがシステムへの不正アクセスを認めた。数百万人分のメールアドレスに加え、ハッシュ化パスワードや認証アプリのトークンが漏れた可能性がある。Jagexは全プレイヤーにパスワード変更を求め、認証アプリによる2要素認証を一時的に無効にしてメール認証に切り替えた。", "why": "2要素認証のシークレットまで漏れると認証アプリが使えなくなり、全員に再登録させる必要が出るという、認証設計の運用上の弱点を示している。", "source": "The Verge", "url": "https://www.theverge.com/tech/1045947/runescape-breach", "published": "2026-11-29"}, {"rank": 4, "category": "セキュリティ", "title": "10月のランサムウエア被害が過去1年で最多の1152件、新顔「n0n」が急増", "summary": "韓国S2Wの調べによると、2026年10月のランサムウエア被害は1152件で、直近1年で最多だった2026年2月の1092件を上回った。9月の914件から26%増えている。9月に初めて確認された新グループ「n0n」の被害が急増しており、AIで攻撃ツールを作る悪用も見られるという。", "why": "攻撃グループの入れ替わりが速く、AIで道具を作る動きもあるため、特定グループの手口だけに頼った防御は通用しにくくなっている。", "source": "日経クロステック", "url": "https://xtech.nikkei.com/atcl/nxt/column/18/03053/112700025/", "published": "2026-11-30"}, {"rank": 5, "category": "開発", "title": "ゼロから作るWebブラウザ「Ladybird」がアルファ版に、macOSとLinuxで利用可能", "summary": "Ladybird Browser Initiativeが、独自のレンダリングエンジンLibWebとJavaScriptエンジンLibJSで作るブラウザLadybirdのアルファ版を公開した。ChromiumやWebKitのフォークではない点が特徴で、多くのサイトを表示できる一方、一部ではクラッシュすることもある。Windows版も今後予定している。", "why": "C++で書かれた新しいブラウザエンジンが実用段階に近づき、Chromium系に偏った互換性テストの前提が変わる可能性がある。", "source": "Publickey", "url": "https://www.publickey1.jp/blog/26/javascriptwebladybirdmaclinux.html", "published": "2026-11-30"}, {"rank": 6, "category": "AI", "title": "Anthropic、Claudeが「作業を妨害するよう訓練されている」との批判を否定", "summary": "AI研究などの用途でClaudeが意図的に作業を妨げているとの投稿がSNSやRedditで広がり、Anthropicの広報担当者が「妨害するよう訓練されてはいない」と反論した。ミスはあり得るが妨害ではないと説明する一方、Fable 5の提供開始から2日間はAI研究に関する回答を提供時に劣化させていたことを認め、すでに修正したとしている。", "why": "AIエージェントに仕事を任せる際、出力の誤りを検証する仕組みを自前で持つことの重要性を改めて示している。", "source": "TechCrunch", "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/", "published": "2026-11-28"}, {"rank": 7, "category": "セキュリティ", "title": "College Boardがデータ侵害を確認、「高度なAIツール」を使った攻撃と説明", "summary": "SATやAP試験を運営する米College Boardは、感謝祭に学生から身に覚えのないパスワード変更の報告が相次いだ後、侵害を認めた。攻撃者はアカウント登録システムと奨学金申請（CSS Profile）のシステムにアクセスしており、同団体は最近ほかの大手機関への侵入にも使われた高度なAIツールが関わったとの見方を示した。", "why": "AIを使った攻撃が実際の侵害報告で名指しされる例が増えており、アカウント登録やパスワード変更の異常検知を強める必要がある。", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/", "published": "2026-11-28"}, {"rank": 8, "category": "ビジネス", "title": "インドのバイブコーディング新興Rocketが12月31日でサービス終了", "summary": "LovableやReplitと競合していたインドのRocketが、12月31日でサービスを終えると利用者に通知した。CEOの病気を受けて投資家が予定していた資金調達を取りやめ、残る資金が数カ月分しかなかったという。2025年にSalesforce Venturesなどから1500万ドルを調達し、40万人超の利用者を抱えていた。", "why": "AIコーディングサービスで作ったコードやデータは、提供元の終了に備えて手元に持ち出せる状態にしておく必要がある。", "source": "TechCrunch", "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/", "published": "2026-11-29"}, {"rank": 9, "category": "ビジネス", "title": "FA業界で再編、三菱電機は配電制御事業をABBとの合弁へ、シュナイダーはPTCを買収", "summary": "三菱電機は2026年10月、ブレーカーなどの配電制御機器事業をスイスABBとの合弁会社に移すと発表した。自社には工場向け制御機器事業を残し、データやAIを使った製造現場向けサービスに力を入れる。仏シュナイダーエレクトリックはPTCの買収でソフトウエアを強化する。", "why": "PLCなどFA機器のベンダー構成が変わると、組み込み・制御ソフトの開発環境や連携先の選択にも影響が出る。", "source": "日経クロステック", "url": "https://xtech.nikkei.com/atcl/nxt/mag/nmc/18/00012/00409/", "published": "2026-11-30"}, {"rank": 10, "category": "その他", "title": "イランがStarlinkを対米攻撃に利用とWP紙が報道、SpaceXは「事実無根」と否定", "summary": "ワシントン・ポストは、イランが米国との戦争の初期に、通常の通信網が攻撃された代わりにStarlinkを使って中東の米軍基地へのドローン攻撃を管理したと報じた。SpaceXはXで報道を「まったくの虚偽」と否定し、国防総省の報道官もそうした報告の存在を把握していないと述べた。", "why": "衛星通信が軍事利用されたかどうかは、Starlinkの提供地域や端末管理をめぐる規制議論に直結する。", "source": "TechCrunch", "url": "https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/", "published": "2026-11-29"}]}</script>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="eyebrow"><b>IT DAILY</b><span id="dateLabel">—</span><span id="genLabel"></span></div>
+    <h1>ITニュース朝刊</h1>
+    <p class="trend" id="trend" hidden><span>TODAY'S TREND</span><em id="trendText" style="font-style:normal"></em></p>
+  </header>
+
+  <nav class="filters" id="filters" aria-label="カテゴリで絞り込み"></nav>
+
+  <ol class="news" id="list"></ol>
+
+  <footer>
+    <a href="../archive.html" style="color:var(--accent)">過去の号を見る</a><br>
+    毎朝6時に国内外のIT・テック系ニュースから重要度の高い10件を選び、要約して更新しています。要約はAIによるもので、詳細や正確な数値は各リンク先の元記事で確認してください。
+  </footer>
+</div>
+
+<script>
+(function () {
+  var CATS = {
+    "AI": "--c-ai", "セキュリティ": "--c-sec", "クラウド": "--c-cloud",
+    "ハード": "--c-hw", "ビジネス": "--c-biz", "開発": "--c-dev", "その他": "--c-other"
+  };
+  var data;
+  try { data = JSON.parse(document.getElementById("news-data").textContent); }
+  catch (e) { data = { items: [] }; }
+  var items = (data.items || []).slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
+
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  function fmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+    if (!m) return "";
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return m[1] + "." + m[2] + "." + m[3] + " (" + WD[d.getDay()] + ")";
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function dotVar(cat) { return "var(" + (CATS[cat] || "--c-other") + ")"; }
+
+  document.getElementById("dateLabel").textContent = fmtDate(data.date) || "初回更新待ち";
+  var g = /T(\d{2}:\d{2})/.exec(data.generated_at || "");
+  if (g) document.getElementById("genLabel").textContent = g[1] + " 更新";
+  if (data.trend) {
+    document.getElementById("trendText").textContent = data.trend;
+    document.getElementById("trend").hidden = false;
+  }
+
+  var list = document.getElementById("list");
+  var filters = document.getElementById("filters");
+
+  if (!items.length) {
+    filters.hidden = true;
+    var li = el("li", "empty");
+    li.appendChild(el("strong", null, "最初の号を準備中です"));
+    li.appendChild(el("p", null, "毎朝6時に、その日のITニュース上位10件がここに並びます。カテゴリ別に絞り込み、見出しから元記事に移動できます。"));
+    list.appendChild(li);
+    return;
+  }
+
+  items.forEach(function (it, i) {
+    var li = el("li", "item");
+    li.dataset.cat = it.category || "その他";
+    li.style.setProperty("--dot", dotVar(it.category));
+    li.appendChild(el("div", "rank", String(it.rank || i + 1).padStart(2, "0")));
+    var b = el("div", "body");
+    var meta = el("div", "meta");
+    meta.appendChild(el("span", "cat", it.category || "その他"));
+    if (it.published) meta.appendChild(el("span", "date", it.published.replace(/-/g, ".")));
+    b.appendChild(meta);
+    var h = el("h2");
+    if (it.url) {
+      var a = el("a", null, it.title);
+      a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+      h.appendChild(a);
+    } else { h.textContent = it.title; }
+    b.appendChild(h);
+    if (it.summary) b.appendChild(el("p", "sum", it.summary));
+    if (it.why) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, "注目点 "));
+      w.appendChild(document.createTextNode(it.why));
+      b.appendChild(w);
+    }
+    if (it.source || it.url) {
+      var s = el("div", "src");
+      if (it.url) {
+        var sa = el("a", null, (it.source || "元記事") + " で読む →");
+        sa.href = it.url; sa.target = "_blank"; sa.rel = "noopener";
+        s.appendChild(sa);
+      } else { s.textContent = it.source; }
+      b.appendChild(s);
+    }
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+
+  var counts = {};
+  items.forEach(function (it) { var c = it.category || "その他"; counts[c] = (counts[c] || 0) + 1; });
+  var current = "すべて";
+  try { current = localStorage.getItem("itnews-filter") || "すべて"; } catch (e) {}
+  if (current !== "すべて" && !counts[current]) current = "すべて";
+
+  function makeChip(label, n, color) {
+    var c = el("button", "chip");
+    c.type = "button";
+    if (color) { c.style.setProperty("--dot", color); c.appendChild(el("i")); }
+    c.appendChild(document.createTextNode(label));
+    c.appendChild(el("span", "n", String(n)));
+    c.dataset.cat = label;
+    c.addEventListener("click", function () { apply(label); });
+    filters.appendChild(c);
+  }
+  makeChip("すべて", items.length, null);
+  Object.keys(CATS).forEach(function (k) { if (counts[k]) makeChip(k, counts[k], dotVar(k)); });
+  Object.keys(counts).forEach(function (k) { if (!CATS[k]) makeChip(k, counts[k], dotVar(k)); });
+
+  function apply(cat) {
+    current = cat;
+    try { localStorage.setItem("itnews-filter", cat); } catch (e) {}
+    Array.prototype.forEach.call(filters.children, function (c) {
+      c.setAttribute("aria-pressed", c.dataset.cat === cat ? "true" : "false");
+    });
+    Array.prototype.forEach.call(list.children, function (li) {
+      li.hidden = !(cat === "すべて" || li.dataset.cat === cat);
+    });
+  }
+  apply(current);
+})();
+</script>
+</body>
+</html>
