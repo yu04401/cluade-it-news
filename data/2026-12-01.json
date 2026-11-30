@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T05:50+09:00",
+  "trend": "AI開発の安全性とサプライチェーンの危うさが同時に表面化した日です。AnthropicのモデルとMicrosoftのPyPIパッケージ、AIで自動化された攻撃と、AIを「作る側」「使う側」双方のセキュリティが問われ、国内では開発環境経由の大規模漏えいが続きました。",
+  "items": [
+    {
+      "rank": 1,
+      "category": "AI",
+      "title": "Anthropic、次期モデルの事前学習を6週間以上延期 安全対策を優先",
+      "summary": "AnthropicのDario Amodei CEOはエッセイで、次期モデルの事前学習を11月から翌年1月へ少なくとも6週間遅らせると明らかにした。モデル重みの保護とアライメント品質の向上が目的で、RL・事前学習・推論の技術者100人以上を安全・監視系のプロジェクトへ移す。サードパーティ依存を自社ソフトに置き換えるなどの対策も進めるという。",
+      "why": "フロンティアモデルの開発ペースと各社のAPIロードマップに直結し、AI規制議論の行方にも影響する。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 2,
+      "category": "開発",
+      "title": "Microsoft Agent Framework、PyPIに認証情報窃取版が混入しリポジトリ閉鎖が続く",
+      "summary": "Pythonのagent-frameworkメタパッケージに、認証情報を盗むコードを含む非正規の1.26.1と1.26.2が11月17日にPyPIへ公開されていた。両版は削除済みだが、Microsoftは安全確認ができるまでGitHubリポジトリを非公開のままにするとし、再開時期は示していない。.NET版パッケージやSemantic Kernelは影響を受けていないという。",
+      "why": "該当版を入れた環境では認証情報のローテーションが必要で、AIエージェント系パッケージのバージョン固定と検証の重要性を示す。",
+      "source": "The Register",
+      "url": "https://www.theregister.com/cyber-crime/2026/11/30/microsoft-keeps-agent-framework-offline-after-malware-mess/5313365",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 3,
+      "category": "セキュリティ",
+      "title": "AIで自動化した「React2Keys」攻撃、400組織から5万件超の認証情報を窃取",
+      "summary": "CloudSEKによると、未修正のNext.jsサーバーを狙う攻撃キャンペーンが11月9〜19日に1万9000ホスト、400組織から5万件以上の認証情報を盗んだ。React Server Componentsの重大なRCE脆弱性「React2Shell」（CVE-2025-55182）を悪用し、証明書透明性ログを3分おきに監視して新しいサイトを数分で標的化していた。クラウドの認証情報やAIサービスのトークン、APIキーなどが流出した。",
+      "why": "1年前の脆弱性が今も大規模に悪用されており、Next.jsの更新とサーバー上のシークレット管理を見直す必要がある。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 4,
+      "category": "セキュリティ",
+      "title": "ZOZOTOWNの開発環境に不正アクセス、最大約594万人分の過去注文データが漏えいの恐れ",
+      "summary": "ZOZOは、開発環境のデータベースに複製していた過去の本番データから、最大約594万人分の注文内容やポイント履歴、郵便番号などが漏えいした可能性があると発表した。氏名や連絡先はマスク済みだったが、攻撃者は開発環境の管理ページからクラウドの本番環境を経由し自社サーバーのDBにも到達していた。同日には日経ID（539万件）、NHK文化センター、IIJのメールサービスなど国内の漏えい公表が相次いだ。",
+      "why": "本番データを開発・検証環境に複製する運用と、開発環境から本番へ到達できる経路が攻撃面になることを示す典型例。",
+      "source": "ITmedia NEWS",
+      "url": "https://www.itmedia.co.jp/news/article/2611/30/2000003547/",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 5,
+      "category": "ビジネス",
+      "title": "AWS、AIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」を発表",
+      "summary": "AWSは企業向けAIエージェント「AWS Quick」の新機能として、文書・表計算・プレゼンの3製品を発表した。AIエージェントがメールやチャットなどの情報源を参照して内容を更新し、人間と同じ画面で共同作業する。Quick Docsは2026年12月中、Quick SheetsとQuick Slidesは2027年1月にプレビュー提供予定。",
+      "why": "Microsoft 365とGoogle Workspaceが握るオフィス市場にAWSがエージェント前提で参入し、業務アプリの作り方が変わる可能性がある。",
+      "source": "Publickey",
+      "url": "https://www.publickey1.jp/blog/26/awsaiofficequick_docsquick_sheetsquick_slides.html",
+      "published": "2026-12-01"
+    },
+    {
+      "rank": 6,
+      "category": "セキュリティ",
+      "title": "Windows HelloのPIN総当たりを40時間以内に短縮、独研究チームが57分での解除も実演",
+      "summary": "ベルリン工科大学の研究者らがACM CCS '26で、Windows 11のWindows HelloとBitLockerのPIN保護を突破するハードウェア攻撃を発表した。CPU内蔵のfTPMが失敗回数を数えるリプレイ保護カウンターを悪用し、本来最大69日かかる4桁PINの総当たりを40時間以内に縮めた。実演では57分でPINを解除したという。",
+      "why": "物理アクセスを前提とするとはいえ、短いPINに依存した端末保護の前提が崩れるため、PIN長やBitLockerの構成を見直す材料になる。",
+      "source": "ITmedia NEWS",
+      "url": "https://www.itmedia.co.jp/news/article/2611/30/2000003459/",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 7,
+      "category": "ハード",
+      "title": "NVIDIA、米国外のネオクラウドにGPU追跡サービスの導入を義務化",
+      "summary": "NVIDIAは中国へのGPU密輸対策として、米国外のネオクラウド事業者に「Fleet Intelligence」の導入を求めると発表した。製品の識別と所在確認を行い、米商務省産業安全保障局（BIS）の監査に対応させる。もとは電力や温度、構成を監視する在庫管理サービスで、コンプライアンス体制も強化する。",
+      "why": "海外のGPUクラウドを使う企業にとって、調達や利用条件にテレメトリーと所在確認が加わる流れになる。",
+      "source": "The Register",
+      "url": "https://www.theregister.com/public-sector/2026/11/30/nvidia-cracks-down-on-chinese-chip-smuggling-with-new-gpu-tracking-mandate/5313464",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 8,
+      "category": "ビジネス",
+      "title": "OpenAI、Appleを営業秘密の窃取で反訴",
+      "summary": "数カ月前にAppleから営業秘密の窃取で訴えられていたOpenAIが、カリフォルニア州で反訴した。元OpenAI社員を通じてAppleが機密情報を得たと主張し、競争の妨害やサプライヤーとの関係を損なったことも訴えている。OpenAIのハードウェア参入をめぐる両社の対立が深まった。",
+      "why": "AIデバイス市場での両社の関係悪化は、iOS上のAI連携やエコシステムの今後に影響しうる。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 9,
+      "category": "開発",
+      "title": "MCP仕様の更新を毎年3月と9月の定期リリースに",
+      "summary": "MCP（Model Context Protocol）の仕様を策定するLinux Foundation傘下のAgentic AI Foundationは、今後の仕様更新を毎年3月と9月の最終火曜日に行うと発表した。これまでは不定期で、SDKやMCPサーバーの開発者が追随の計画を立てにくかった。更新の6カ月前にレビューを始め、事前にSDKを出す流れも示された。",
+      "why": "MCPサーバーやエージェントを開発・運用するチームが、対応作業をリリース計画に組み込みやすくなる。",
+      "source": "Publickey",
+      "url": "https://www.publickey1.jp/blog/26/mcp39.html",
+      "published": "2026-11-30"
+    },
+    {
+      "rank": 10,
+      "category": "その他",
+      "title": "Windowsのtelnet.exeが非推奨に、将来のリリースで削除へ",
+      "summary": "Microsoftは11月に更新した非推奨機能一覧で、Telnetクライアント（telnet.exe）を非推奨とし、将来のWindowsから削除すると明記した。The Registerは2027年中の削除を見込んでいる。暗号化されないリモート接続プロトコルとして、Ciscoなども対応を縮小している。",
+      "why": "ポート疎通確認や組み込み機器のデバッグでtelnet.exeを使うスクリプトや手順は、Test-NetConnectionやSSHなどへの移行が必要になる。",
+      "source": "The Register",
+      "url": "https://www.theregister.com/os-platforms/2026/11/30/microsoft-binning-telnet-client-in-future-windows-release/5313254",
+      "published": "2026-11-30"
+    }
+  ]
+}
