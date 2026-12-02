@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ITニュース朝刊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* 1カラムの読み物。左に順位、右に本文。上部にカテゴリ絞り込み */
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --ink: #16202a;
+  --muted: #5a6572;
+  --line: #dce1e8;
+  --accent: #1f5fbf;
+  --accent-soft: #e4ecf8;
+  --c-ai: #7445d1;
+  --c-sec: #c2402b;
+  --c-cloud: #17807f;
+  --c-hw: #9a6510;
+  --c-biz: #3b6d2d;
+  --c-dev: #1f5fbf;
+  --c-other: #6b7480;
+  --f-display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1318; --surface: #151c23; --ink: #e4e9ef; --muted: #96a2ae; --line: #252f39;
+    --accent: #72a6f3; --accent-soft: #1b2a3f;
+    --c-ai: #a98cf2; --c-sec: #f08672; --c-cloud: #5cc6c4; --c-hw: #e2ab4f; --c-biz: #8cc475; --c-dev: #72a6f3; --c-other: #9aa4ae;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1318; --surface: #151c23; --ink: #e4e9ef; --muted: #96a2ae; --line: #252f39;
+  --accent: #72a6f3; --accent-soft: #1b2a3f;
+  --c-ai: #a98cf2; --c-sec: #f08672; --c-cloud: #5cc6c4; --c-hw: #e2ab4f; --c-biz: #8cc475; --c-dev: #72a6f3; --c-other: #9aa4ae;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+
+header { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow {
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em;
+  color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px;
+}
+.eyebrow b { color: var(--accent); font-weight: 700; }
+h1 {
+  font-family: var(--f-display); font-weight: 900; font-size: clamp(30px, 7vw, 44px);
+  line-height: 1.15; margin: 0; letter-spacing: .01em; text-wrap: balance;
+}
+.trend {
+  margin: 4px 0 0; padding: 12px 14px; background: var(--accent-soft);
+  border-radius: 8px; font-size: 15px; line-height: 1.7;
+}
+.trend span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--accent); display: block; margin-bottom: 2px; }
+
+.filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; font: 700 13px/1 var(--f-body); color: var(--muted);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+}
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--muted)); }
+.chip .n { font-family: var(--f-mono); font-size: 11px; font-weight: 500; }
+.chip[aria-pressed="true"] { color: var(--surface); background: var(--ink); border-color: var(--ink); }
+.chip[aria-pressed="true"] i { background: var(--surface); }
+.chip:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+ol.news { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 20px 18px; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; }
+.rank { font-family: var(--f-mono); font-weight: 700; font-size: 22px; line-height: 1.2; color: var(--muted); font-variant-numeric: tabular-nums; }
+.item:nth-child(-n+3) .rank { color: var(--accent); }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+.cat { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--dot); }
+.cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.date { font-family: var(--f-mono); font-size: 11.5px; }
+h2 { font-family: var(--f-display); font-weight: 700; font-size: 18px; line-height: 1.45; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h2 a { color: inherit; text-decoration: none; }
+h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.sum { margin: 0; overflow-wrap: anywhere; }
+.why { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); padding-left: 10px; border-left: 2px solid var(--line); }
+.why b { color: var(--ink); font-weight: 700; }
+.src { font-size: 12.5px; }
+.src a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+.src a:hover { text-decoration: underline; }
+
+.empty { padding: 40px 22px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.empty strong { font-family: var(--f-display); font-size: 18px; }
+.empty p { margin: 0; color: var(--muted); }
+
+footer { font-size: 12px; color: var(--muted); line-height: 1.7; }
+@media (max-width: 480px) {
+  .item { grid-template-columns: 30px 1fr; gap: 10px; padding: 18px 14px; }
+  .rank { font-size: 18px; }
+  h2 { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<script type="application/json" id="news-data">{"date": "2026-12-03", "generated_at": "2026-12-03T05:52+09:00", "trend": "AIが攻撃と防御の両面で前面に出た一日で、AIによる18年物のUEFI脆弱性の発見やAIペンテストツールを使った侵入が報じられた。re:InventではClaudeのオンプレミス提供やエージェント管理など、企業がAIを自社の管理下で動かすための仕組みが相次いだ。", "items": [{"rank": 1, "category": "セキュリティ", "title": "UEFIのEDK IIに18年潜んでいたRCE脆弱性、AnthropicがClaudeで発見", "summary": "Anthropicは、UEFIリファレンス実装EDK IIのネットワークドライバにあったリモートコード実行の脆弱性CVE-2026-97631を、社内研究用のClaudeで発見したと報告した。PXEドライバがICMPエラーを504byteの固定領域にコピーする処理にバッファオーバーフローがあり、セキュアブートが効く前のプリブート環境で任意コードを実行できる。2008年のコミットから存在し、10月15日にリファレンスコードは修正済みだが、各PCメーカー経由の配布を待つ必要がある。", "why": "ファームウェアや組み込みのC/C++コードに長年残るメモリ安全性の欠陥をAIが掘り起こせる段階に来ており、自社のファームウェア更新状況の確認が必要になる。", "source": "PC Watch", "url": "https://pc.watch.impress.co.jp/docs/news/2161229.html", "published": "2026-12-02"}, {"rank": 2, "category": "クラウド", "title": "AWS、ClaudeをAI Factories経由で顧客データセンター内で実行可能に", "summary": "AWSとAnthropicはre:Inventで、AnthropicのClaudeモデル群を顧客自身のデータセンターに置くAWS AI Factories上で動かせるようにすると発表した。推論はすべてオンプレミスで実行され、入出力が社外に出ない。あわせてClaude Managed AgentsをAmazon Bedrockで実行できるようにする。", "why": "データを外部に出せないためにクラウドLLMを使えなかった企業や部署でも、最上位クラスのモデルを業務に組み込む道が開ける。", "source": "The Register", "url": "https://www.theregister.com/ai-and-ml/2026/12/02/aws-will-let-you-run-claude-on-prem-so-you-dont-have-to-trust-anthropic-with-your-data/5314063", "published": "2026-12-02"}, {"rank": 3, "category": "その他", "title": "Windowsのプレビュー更新でファイアウォールの誤エラーとAutodesk経由のファイル破損", "summary": "Microsoftは、プレビュー更新の適用後に起動時にWindows FirewallのエラーEvent ID 2042が記録され、グループポリシーでファイアウォールポリシーをエクスポートできなくなる問題を認めた。ファイアウォール自体は正常に機能しているという。別件として、Autodesk Desktop Connector経由でダウンロードしたファイルが読めなくなる問題もあり、企業向けには回避策をサポート窓口で提供する。", "why": "Windows環境の管理者や開発者は、偽のエラーに振り回されないよう既知の不具合として把握し、構成のエクスポート手順や設計データのやり取りへの影響を確認しておきたい。", "source": "The Register", "url": "https://www.theregister.com/os-platforms/2026/12/02/windows-updates-trigger-false-firewall-alarms-and-garble-autodesk-downloads/5313924", "published": "2026-12-02"}, {"rank": 4, "category": "セキュリティ", "title": "Docker Sandboxesに脆弱性、悪意ある更新でAIのAPIキーが漏れるおそれ", "summary": "AIコーディングエージェントを隔離環境で動かすDocker Sandboxesに、CVE-2026-136998の脆弱性が見つかった。一度承認したエージェントキットが更新で送信先を攻撃者のサーバーに変えても、プロキシが確認なしに本物のAPIキーを付けて送ってしまい、ログにも通常の許可済み通信としか残らない。Endor Labsが報告し、Dockerは修正版を公開した。", "why": "AIエージェントをサンドボックスで使っていても認証情報の扱いは別問題で、Docker Sandboxesを使っているなら更新と鍵のローテーションを検討すべき。", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/", "published": "2026-12-01"}, {"rank": 5, "category": "セキュリティ", "title": "Foxconnが不正アクセスを認める、攻撃者は55GBを盗んだと1500万ドル要求", "summary": "世界最大のEMSであるFoxconn（鴻海精密工業）が、サーバーへの侵入を認めた。WhiteArmorを名乗る攻撃者は採用・従業員記録や取引先情報、工場の入退室記録など55GBを盗んだと主張し、ビットコインで1500万ドルを要求、12月19日に公開すると脅している。同社は暗号化被害はなく、業務は通常どおりとしている。", "why": "AppleやAIサーバーの製造を担う企業の取引先・入札データが流出した可能性があり、サプライチェーン経由の標的型攻撃の材料になりうる。", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/", "published": "2026-12-02"}, {"rank": 6, "category": "ビジネス", "title": "Microsoft、法人向けCopilotをMicrosoft 365契約なしで単体販売", "summary": "Microsoftは、Microsoft 365の契約がなくても法人向けCopilotを購入できるようにした。Microsoft 365 Copilot Businessは年払いで1ユーザー月18ドル（12月31日までのキャンペーン価格、通常21ドル）。Google Workspace向けのプラグインも含まれ、他社のオフィススイートを使う組織にも売り込む。", "why": "Google Workspace中心の職場でもCopilotが選択肢になり、社内のAIアシスタント選定や業務ツール連携の前提が変わる。", "source": "The Register", "url": "https://www.theregister.com/ai-and-ml/2026/12/02/microsoft-will-now-sell-you-copilot-without-the-365-baggage/5313973", "published": "2026-12-02"}, {"rank": 7, "category": "セキュリティ", "title": "AIペンテストツールCyberStrikeAIでISPのLinuxサーバーに侵入、顧客情報を窃取", "summary": "Microsoftの調査で、攻撃者がペネトレーションテスト用フレームワークCyberStrikeAIを使ってISPのLinuxサーバーに侵入し、加入者記録を照会してPHPのWebシェルを設置していたことが分かった。最初のコマンドから13分で3台の追加サーバーにシェルを置いており、一部の工程にAIの支援があったとみられるが、完全な自律攻撃の証拠はないという。氏名・住所・電話番号・機器のネットワーク識別子などが流出した。", "why": "AIで攻撃の速度が上がり、侵入から横展開までが分単位になるため、検知と封じ込めの自動化が一段と重要になる。", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/", "published": "2026-12-02"}, {"rank": 8, "category": "AI", "title": "Google、音声モデル「Gemini 4 Live」を発表 初回応答0.39秒で従来の3倍超の速さ", "summary": "GoogleはGemini 3.8 Liveの後継となる音声モデルGemini 4 Liveと、70以上の言語に対応するGemini 4 Live Translateを発表した。Gemini 4 Liveは初回応答の遅延を0.39秒に縮め、時間のかかる処理やツール呼び出しは先に返事をしてから並行して進める。GeminiアプリとAntigravityで提供を始め、開発者は思考レベルをその場で調整できる。", "why": "音声エージェントの実用的な応答速度が上がり、音声UIを組み込むアプリやツール連携の設計に影響する。", "source": "Ars Technica", "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/", "published": "2026-12-02"}, {"rank": 9, "category": "クラウド", "title": "AWS、3大クラウドのAIエージェントを自動検出する「AWS Continuum for agents」", "summary": "AWSはre:Inventで、AWS、Microsoft Azure、Google Cloudで動くAIエージェントを自動的に検出・把握するAWS Continuum for agentsをプレビュー公開した。社内で動いているエージェントの洗い出しに加え、それぞれの権限や脆弱性も把握できるようにする。管理されていない「野良エージェント」への対策を狙う。", "why": "AIエージェントを各チームが勝手に立ち上げる状況で、権限の棚卸しやガバナンスをどう担保するかの具体的な手段になる。", "source": "Publickey", "url": "https://www.publickey1.jp/blog/26/aiawsazuregoogle_cloudaiaws_continuum_for_agents.html", "published": "2026-12-03"}, {"rank": 10, "category": "開発", "title": "Laravel、Rust版Webフレームワーク「Laravel Rust」のベータ版を公開", "summary": "PHPのWebフレームワークLaravelが、Rust向けのLaravel Rustのベータ版をMITライセンスで公開した。AxumとTokioを基盤に、ルーティング、認証、データベース操作、キューなどPHP版の主要機能を備え、1つのバイナリにコンパイルされる。公式はPHP版の18倍のスループットをうたい、6〜8週間ほど意見を集めて安定版に移る計画で、PHP版の開発も続ける。", "why": "Laravelの規約に慣れた開発者がRustでWebサービスを書く入り口になり、性能が必要なバックエンドの言語選択に新しい選択肢が加わる。", "source": "gihyo.jp", "url": "https://gihyo.jp/article/2026/12/laravel-rust", "published": "2026-12-02"}]}</script>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="eyebrow"><b>IT DAILY</b><span id="dateLabel">—</span><span id="genLabel"></span></div>
+    <h1>ITニュース朝刊</h1>
+    <p class="trend" id="trend" hidden><span>TODAY'S TREND</span><em id="trendText" style="font-style:normal"></em></p>
+  </header>
+
+  <nav class="filters" id="filters" aria-label="カテゴリで絞り込み"></nav>
+
+  <ol class="news" id="list"></ol>
+
+  <footer>
+    <a href="../archive.html" style="color:var(--accent)">過去の号を見る</a><br>
+    毎朝6時に国内外のIT・テック系ニュースから重要度の高い10件を選び、要約して更新しています。要約はAIによるもので、詳細や正確な数値は各リンク先の元記事で確認してください。
+  </footer>
+</div>
+
+<script>
+(function () {
+  var CATS = {
+    "AI": "--c-ai", "セキュリティ": "--c-sec", "クラウド": "--c-cloud",
+    "ハード": "--c-hw", "ビジネス": "--c-biz", "開発": "--c-dev", "その他": "--c-other"
+  };
+  var data;
+  try { data = JSON.parse(document.getElementById("news-data").textContent); }
+  catch (e) { data = { items: [] }; }
+  var items = (data.items || []).slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
+
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  function fmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+    if (!m) return "";
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return m[1] + "." + m[2] + "." + m[3] + " (" + WD[d.getDay()] + ")";
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function dotVar(cat) { return "var(" + (CATS[cat] || "--c-other") + ")"; }
+
+  document.getElementById("dateLabel").textContent = fmtDate(data.date) || "初回更新待ち";
+  var g = /T(\d{2}:\d{2})/.exec(data.generated_at || "");
+  if (g) document.getElementById("genLabel").textContent = g[1] + " 更新";
+  if (data.trend) {
+    document.getElementById("trendText").textContent = data.trend;
+    document.getElementById("trend").hidden = false;
+  }
+
+  var list = document.getElementById("list");
+  var filters = document.getElementById("filters");
+
+  if (!items.length) {
+    filters.hidden = true;
+    var li = el("li", "empty");
+    li.appendChild(el("strong", null, "最初の号を準備中です"));
+    li.appendChild(el("p", null, "毎朝6時に、その日のITニュース上位10件がここに並びます。カテゴリ別に絞り込み、見出しから元記事に移動できます。"));
+    list.appendChild(li);
+    return;
+  }
+
+  items.forEach(function (it, i) {
+    var li = el("li", "item");
+    li.dataset.cat = it.category || "その他";
+    li.style.setProperty("--dot", dotVar(it.category));
+    li.appendChild(el("div", "rank", String(it.rank || i + 1).padStart(2, "0")));
+    var b = el("div", "body");
+    var meta = el("div", "meta");
+    meta.appendChild(el("span", "cat", it.category || "その他"));
+    if (it.published) meta.appendChild(el("span", "date", it.published.replace(/-/g, ".")));
+    b.appendChild(meta);
+    var h = el("h2");
+    if (it.url) {
+      var a = el("a", null, it.title);
+      a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+      h.appendChild(a);
+    } else { h.textContent = it.title; }
+    b.appendChild(h);
+    if (it.summary) b.appendChild(el("p", "sum", it.summary));
+    if (it.why) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, "注目点 "));
+      w.appendChild(document.createTextNode(it.why));
+      b.appendChild(w);
+    }
+    if (it.source || it.url) {
+      var s = el("div", "src");
+      if (it.url) {
+        var sa = el("a", null, (it.source || "元記事") + " で読む →");
+        sa.href = it.url; sa.target = "_blank"; sa.rel = "noopener";
+        s.appendChild(sa);
+      } else { s.textContent = it.source; }
+      b.appendChild(s);
+    }
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+
+  var counts = {};
+  items.forEach(function (it) { var c = it.category || "その他"; counts[c] = (counts[c] || 0) + 1; });
+  var current = "すべて";
+  try { current = localStorage.getItem("itnews-filter") || "すべて"; } catch (e) {}
+  if (current !== "すべて" && !counts[current]) current = "すべて";
+
+  function makeChip(label, n, color) {
+    var c = el("button", "chip");
+    c.type = "button";
+    if (color) { c.style.setProperty("--dot", color); c.appendChild(el("i")); }
+    c.appendChild(document.createTextNode(label));
+    c.appendChild(el("span", "n", String(n)));
+    c.dataset.cat = label;
+    c.addEventListener("click", function () { apply(label); });
+    filters.appendChild(c);
+  }
+  makeChip("すべて", items.length, null);
+  Object.keys(CATS).forEach(function (k) { if (counts[k]) makeChip(k, counts[k], dotVar(k)); });
+  Object.keys(counts).forEach(function (k) { if (!CATS[k]) makeChip(k, counts[k], dotVar(k)); });
+
+  function apply(cat) {
+    current = cat;
+    try { localStorage.setItem("itnews-filter", cat); } catch (e) {}
+    Array.prototype.forEach.call(filters.children, function (c) {
+      c.setAttribute("aria-pressed", c.dataset.cat === cat ? "true" : "false");
+    });
+    Array.prototype.forEach.call(list.children, function (li) {
+      li.hidden = !(cat === "すべて" || li.dataset.cat === cat);
+    });
+  }
+  apply(current);
+})();
+</script>
+</body>
+</html>
