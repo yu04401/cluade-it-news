@@ -1,0 +1,61 @@
+name: Discord に朝刊を送る
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/*.json"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "送る号の日付（YYYY-MM-DD）。空なら最新号"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 送る号を決める
+        id: pick
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            if [ -n "${INPUT_DATE}" ]; then
+              dates="${INPUT_DATE}"
+            else
+              dates=$(ls data/*.json | sed 's#data/##; s#\.json$##' | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' | sort | tail -n 1)
+            fi
+          else
+            if [ -z "${BEFORE}" ] || [ "${BEFORE}" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              BEFORE="${GITHUB_SHA}~1"
+            fi
+            # 新しく追加された号だけ送る（既存の号の修正では送らない）
+            dates=$(git diff --name-only --diff-filter=A "${BEFORE}" "${GITHUB_SHA}" -- 'data/*.json' \
+              | sed 's#data/##; s#\.json$##' | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' | sort || true)
+          fi
+          echo "送る号: ${dates:-なし}"
+          echo "dates=$(echo ${dates})" >> "$GITHUB_OUTPUT"
+
+      - name: Discord に送る
+        if: steps.pick.outputs.dates != ''
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WAIT_FOR_PAGE: "1"
+        run: |
+          for d in ${{ steps.pick.outputs.dates }}; do
+            python3 scripts/notify_discord.py "$d"
+          done
