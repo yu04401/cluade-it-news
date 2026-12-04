@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T05:50+09:00",
+  "trend": "耐量子暗号への移行がブラウザの証明書ポリシーにまで波及し、P-256のCA鍵が期限付きで退場を迫られました。並行して、ビルド基盤やバックアップ管理といった運用インフラの脆弱性悪用、AIを使った侵入による大規模漏えいが目立ち、国内では検証環境の管理不備による漏えいの原因公表が相次いでいます。",
+  "items": [
+    {
+      "rank": 1,
+      "category": "セキュリティ",
+      "title": "Chrome、ECDSA P-256のCA証明書を2027年3月15日から信頼停止へ",
+      "summary": "Googleは、ECDSA P-256（secp256r1）の鍵を使う認証局が発行した証明書を、2027年3月15日以降Chromeで信頼しないと発表した。米政府に報告された未公表の暗号上の発見を受けた耐量子暗号への移行前倒しの一環で、Mozillaも同様の方針を示している。主要サイトにもP-256のCA鍵を含む証明書チェーンが多く残っている。",
+      "why": "自社サイトや社内システム、組み込み機器が使う証明書チェーンにP-256のCA鍵が含まれていないか、期限までに洗い出しと移行計画が必要になる。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+      "published": "2026-12-04"
+    },
+    {
+      "rank": 2,
+      "category": "開発",
+      "title": "JetBrains TeamCityの重大な認証回避脆弱性が悪用され、ビルドエージェントが乗っ取りの標的に",
+      "summary": "オンプレミス版TeamCityの認証回避脆弱性CVE-2026-136858が、公表のわずか1日後から実際の攻撃で悪用されているとwatchTowrが報告した。攻撃者はサーバーが信頼するビルドエージェントになりすまし、本来そのエージェントに渡るジョブを受け取れる。エージェントIDは1から始まる連番で推測しやすい。",
+      "why": "ジョブに渡る認証情報の窃取や改ざんされた成果物の混入につながるため、自社ホストのTeamCityは至急更新すべきだ。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+      "published": "2026-12-04"
+    },
+    {
+      "rank": 3,
+      "category": "セキュリティ",
+      "title": "楽天証券が漏えい原因を公表、ステージング環境のWAF設定不備とマスキングなしの本番データ",
+      "summary": "楽天証券は第3報で、本番公開前のステージング環境で外部事業者提供のAPIがSQLインジェクション攻撃を受け、不正プログラムを埋め込まれていたと明らかにした。一部でWAFを経由しないアクセスを遮断できておらず、本番データも例外手続きなしにマスキングせず置かれていた。攻撃は10月27日に始まり、11月11日と15〜16日に顧客情報が持ち出された。",
+      "why": "検証環境への本番データ持ち込みと、本番と異なる防御設定という多くの現場に共通する弱点が大規模漏えいに直結した事例だ。",
+      "source": "日経クロステック",
+      "url": "https://xtech.nikkei.com/atcl/nxt/news/24/03495/",
+      "published": "2026-12-04"
+    },
+    {
+      "rank": 4,
+      "category": "ビジネス",
+      "title": "NVIDIAのフアンCEO、上院公聴会でAI半導体の中国流出を問われる",
+      "summary": "NVIDIAのジェンスン・フアンCEOは米上院銀行委員会の公聴会で、輸出規制対象のチップが中国へ渡った経緯を厳しく追及された。フアン氏は中国への転売を疑う顧客には販売していないと述べ、流出はサプライチェーンの「漏れ」によるものと説明した。ウォーレン上院議員は議会に虚偽説明をしたとして訴追を求め、トランプ大統領は議会調査を支持する姿勢を示している。",
+      "why": "AI半導体の輸出管理が一段と厳しくなれば、GPUの調達や価格、クラウドの供給計画にも影響が出うる。",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
+      "published": "2026-12-03"
+    },
+    {
+      "rank": 5,
+      "category": "セキュリティ",
+      "title": "DoorDash、AIツールを使った攻撃で利用者情報が流出",
+      "summary": "DoorDashは、攻撃者が自動化されたAIツールで脆弱性を突いてシステムに侵入し、利用者の情報を盗んだと通知を始めた。攻撃者は10月22日から11月25日にかけてシステムを探索しており、漏れたのは主に氏名、メールアドレス、電話番号、配達先などの連絡先情報。パスワードや支払いカード情報は含まれないとしている。",
+      "why": "AIで脆弱性探索から侵入までを自動化した攻撃が大手サービスで実害を出しており、パッチ適用までの猶予はさらに短くなる。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "published": "2026-12-03"
+    },
+    {
+      "rank": 6,
+      "category": "AI",
+      "title": "Alibaba、Qwen4世代初のオープンウェイト「Qwen4-35B-A3B」をApache 2.0で公開",
+      "summary": "AlibabaのQwenチームは、総パラメータ35B、アクティブ3BのMoE型マルチモーダルモデル「Qwen4-35B-A3B」を公開した。テキストに加え画像や動画も入力でき、全27Bが動くDense型のQwen3.8-27Bを上回る性能だという。重みはHugging FaceやModelScopeから入手でき、商用利用も可能なApache 2.0ライセンス。",
+      "why": "アクティブ3Bで動く高性能モデルは、ローカルPCやエッジでのAI組み込みの選択肢を大きく広げる。",
+      "source": "PC Watch",
+      "url": "https://pc.watch.impress.co.jp/docs/news/2161928.html",
+      "published": "2026-12-04"
+    },
+    {
+      "rank": 7,
+      "category": "セキュリティ",
+      "title": "8月に修正済みのVeeam Service Provider Consoleの重大脆弱性2件が悪用中",
+      "summary": "カナダのサイバーセキュリティセンターは、Veeam Service Provider Consoleの脆弱性CVE-2026-58072とCVE-2026-58073が実際の攻撃で悪用されていると警告した。前者は低権限の攻撃者が任意ファイルを書き込んでリモートでコードを実行でき、後者は認証なしで管理対象エージェントになりすまして認証情報を得られる。修正版は9.3.0.35057。",
+      "why": "バックアップ管理基盤はランサムウェアの主要な標的であり、MSP経由で多くの顧客環境に被害が広がるおそれがある。",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
+      "published": "2026-12-04"
+    },
+    {
+      "rank": 8,
+      "category": "ハード",
+      "title": "IntelとAMDが提携、x86向けAIモデル最適化ソフトを共通化",
+      "summary": "IntelとAMDは、両社のx86プロセッサー上で動くAIモデルの最適化処理ソフトウエアを共通化すると明らかにした。PyTorchで動くモデルが対象。AI半導体の需要が学習から推論へ移り、Armアーキテクチャーのプロセッサーが増えていることが背景にある。",
+      "why": "x86上での推論最適化が一本化されれば、Windows PCやサーバーでのAI実行環境の選定と保守がしやすくなる。",
+      "source": "日経クロステック",
+      "url": "https://xtech.nikkei.com/atcl/nxt/column/18/00001/12177/",
+      "published": "2026-12-04"
+    },
+    {
+      "rank": 9,
+      "category": "その他",
+      "title": "Windows 11のビルド番号が9999を超え、Intuneのコンプライアンス判定に影響",
+      "summary": "11月のWindows 11 26H2セキュリティ更新でビルドは26300.9974となり、任意のプレビュー更新では26300.10075と5桁に達した。Intuneのコンプライアンスポリシーや登録制限で最大OSバージョンを「.9999」で上限設定していると、更新済みPCが非準拠と判定され社内リソースから締め出されるおそれがある。",
+      "why": "バージョン番号を4桁前提で比較するスクリプトやフィルター、レポートも同じ問題を抱えうるため点検が必要だ。",
+      "source": "The Register",
+      "url": "https://www.theregister.com/os-platforms/2026/12/03/windows-11-counts-past-9999-and-catches-intune-policies-short/5314232",
+      "published": "2026-12-03"
+    },
+    {
+      "rank": 10,
+      "category": "クラウド",
+      "title": "AWS、業務AI「AWS Quick」に文書・表計算・スライド機能を追加しMicrosoftに対抗",
+      "summary": "AWSはre:Invent 2026で、業務向けAIサービス「AWS Quick」にオフィスソフト機能を追加すると発表した。文書作成の「Quick Docs」は2026年12月、表計算の「Quick Sheets」とプレゼン資料の「Quick Slides」は2027年1月に試験提供を始める。複数の従業員とAIエージェントが同じファイルを共同編集できる点を打ち出している。",
+      "why": "AIエージェントとの共同編集を前提にしたオフィスツール競争が本格化し、業務アプリ連携の選択肢が増える。",
+      "source": "日経クロステック",
+      "url": "https://xtech.nikkei.com/atcl/nxt/column/18/00001/12213/",
+      "published": "2026-12-04"
+    }
+  ]
+}
